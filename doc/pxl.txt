@@ -1,0 +1,121 @@
+*pxl.txt*  Syntax highlighting for the PXL pixel shader language
+
+                        PXL.VIM REFERENCE MANUAL
+
+==============================================================================
+CONTENTS                                                      *pxl-contents*
+
+    1. Introduction .......................... |pxl-introduction|
+    2. Installation .......................... |pxl-installation|
+    3. Syntax Groups ......................... |pxl-syntax|
+    4. Language Reference .................... |pxl-language|
+    5. About ................................. |pxl-about|
+
+==============================================================================
+1. INTRODUCTION                                           *pxl-introduction*
+
+PXL is a minimal stack-based pixel shader language. Every `.pxl` program is
+a sequence of whitespace-delimited tokens evaluated as a stack machine
+(like Forth/RPN), run once per pixel on a canvas. The top of the stack
+becomes the output pixel value.
+
+This plugin provides syntax highlighting, filetype detection, and editor
+support for `.pxl` files in Vim and Neovim.
+
+==============================================================================
+2. INSTALLATION                                           *pxl-installation*
+
+lazy.nvim: >lua
+    { 'your-username/pxl.vim', ft = 'pxl' }
+<
+
+vim-plug: >vim
+    Plug 'your-username/pxl.vim'
+<
+
+packer: >lua
+    use 'your-username/pxl.vim'
+<
+
+Manual:~
+Copy the repository contents into your Vim runtime path:
+  - Vim: `~/.vim/pack/plugins/start/pxl.vim/`
+  - Neovim: `~/.local/share/nvim/site/pack/plugins/start/pxl.vim/`
+
+==============================================================================
+3. SYNTAX GROUPS                                               *pxl-syntax*
+
+The following highlight groups are defined:
+
+    Group              Linked To      Matches~
+    `pxlComment`         Comment        `#` to end of line
+    `pxlNumber`          Number         Decimal, hex (`0x...`), octal (`0...`)
+    `pxlDirective`       PreProc        `@advanced`, `@gray`, `@binary`
+    `pxlPaletteBlock`    —              `@palette { ... }` region
+    `pxlPaletteColor`    Constant       6-digit hex colors in palette block
+    `pxlMacroDef`        Define         `%name` macro definitions
+    `pxlMacroBrace`      Delimiter      `{` and `}` around macro bodies
+    `pxlVariable`        Identifier     `x`, `y`, `w`, `h`, `f`, `s`, `p`
+    `pxlStackOp`         Function       `dup`, `swap`, `drop`, `over`
+    `pxlOperator`        Operator       `min`, `max`, `abs`, `neg`, `==`, etc.
+    `pxlAdvanced`        Special        `clamp`, `hypot`, `sin`, `cos`, etc.
+    `pxlControl`         Conditional    `IF`, `ELSE`, `ENDIF` (case-insensitive)
+
+==============================================================================
+4. LANGUAGE REFERENCE                                       *pxl-language*
+
+Built-in Variables:~
+    `x`   Pixel x coordinate
+    `y`   Pixel y coordinate
+    `w`   Canvas width
+    `h`   Canvas height
+    `f`   Frame number
+    `s`   Time in milliseconds
+    `p`   Previous pixel value (0-255)
+
+Arithmetic Operators:~
+    `+`  `-`  `*`  `/`  `%`  `min`  `max`
+
+Advanced Arithmetic (require `@advanced`):~
+    `clamp`  `hypot`  `wrap`
+
+Trigonometry (require `@advanced`):~
+    `sin`  `cos`  `atan2`
+
+Bitwise Operators:~
+    `^`  `&`  `|`  `<<`  `>>`  `~`
+
+Unary Operators:~
+    `abs`  `neg`  `not`
+
+Advanced Unary (require `@advanced`):~
+    `sqrt`  `sq`
+
+Comparison Operators:~
+    `<`  `>`  `==`
+
+Advanced Comparison (require `@advanced`):~
+    `!=`  `>=`  `<=`
+
+Stack Manipulation:~
+    `dup`  `swap`  `drop`  `over`
+
+Control Flow (require `@advanced`, case-insensitive):~
+    `IF`  `ELSE`  `ENDIF`
+
+Directives:~
+    `@advanced`   Unlock advanced operations
+    `@gray`       Grayscale output mode (default)
+    `@binary`     Binary (black/white) output mode
+    `@palette`    16-color palette mode
+
+Macros:~
+    Defined with `%name { body }`. Pure text substitution.
+
+==============================================================================
+5. ABOUT                                                       *pxl-about*
+
+PXL project: https://github.com/kylestewart/pxl
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
